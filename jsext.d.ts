@@ -91,7 +91,7 @@ interface Date {
         "en": {
             Month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
             MonthLong: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-            Week: ["Sun", "Mon", "Tue", "Web", "Thu", "Fri", "Sat"];
+            Week: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
             WeekLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
             AMPM: ["A", "P"];
             AMPMLong: ["AM", "PM"];
@@ -315,6 +315,9 @@ interface String {
      * 为指定的 URI 设置参数。
      * @param name 参数名。
      * @param value 新的参数值。
+     *   - 传入非空字符串：设置为有值参数（?name=value）
+     *   - 传入空字符串 ""：设置为空值参数（?name=）
+     *   - 传入 null：设置为无值参数（?name），对应 .NET 中参数存在但值为 null 的场景
      * @returns 已经设置了指定参数名和参数值的 uri 字符串。
      * @description 如果参数存在则更改它的值，否则添加这个参数。
      */
@@ -436,6 +439,9 @@ declare class UriBuilder {
      * 为指定的 URI 设置参数。
      * @param name 参数名。
      * @param value 新的参数值。
+     *   - 传入非空字符串：设置为有值参数（?name=value）
+     *   - 传入空字符串 ""：设置为空值参数（?name=）
+     *   - 传入 null：设置为无值参数（?name），对应 .NET 中参数存在但值为 null 的场景
      */
     setUriParameter(name: string, value: string | null): void;
     /**

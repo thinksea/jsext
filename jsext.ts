@@ -1,9 +1,22 @@
 ﻿/*
-对 JavaScript 原生功能进行最小扩展。
-version：1.8.0
-last change：2026-04-15
-Author：http://www.thinksea.com/
-projects url:https://github.com/thinksea/jsext
+ * 对 JavaScript 原生功能进行最小扩展。
+ * 本库专为习惯 .NET 开发风格的团队设计，提供与 .NET 相似的 API。
+ * 在保持 JavaScript 特性的同时，最大程度地复现了 .NET 的开发体验。
+ * 让 .NET 开发者在前端开发中能够使用熟悉的方法和概念。
+ * 
+ * version：1.9.0
+ * last change：2026-07-29
+ * Author：http://www.thinksea.com/
+ * projects url:https://github.com/thinksea/jsext
+ * 
+ * @see 对应 .NET 功能对照：
+ *   - Number.format → int.ToString() / double.ToString()
+ *   - Date.format → DateTime.ToString()
+ *   - String.trim → String.Trim()
+ *   - Array.indexOf/remove → List<T>.IndexOf/Remove
+ *   - URI 扩展 → UriBuilder / HttpUtility.ParseQueryString
+ *   - getFileName/Extension → Path.GetFileName/GetExtension
+ *   - 颜色转换 → ColorConverter
 */
 
 interface Number {
@@ -185,7 +198,7 @@ interface Date {
         "en": {
             Month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
             MonthLong: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-            Week: ["Sun", "Mon", "Tue", "Web", "Thu", "Fri", "Sat"],
+            Week: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
             WeekLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
             AMPM: ["A", "P"],
             AMPMLong: ["AM", "PM"],
@@ -378,7 +391,7 @@ Date.prototype.formatLocal = {
     "en": {
         Month: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
         MonthLong: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-        Week: ["Sun", "Mon", "Tue", "Web", "Thu", "Fri", "Sat"],
+        Week: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
         WeekLong: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         AMPM: ["A", "P"],
         AMPMLong: ["AM", "PM"],
@@ -627,6 +640,9 @@ interface String {
      * 为指定的 URI 设置参数。
      * @param name 参数名。
      * @param value 新的参数值。
+     *   - 传入非空字符串：设置为有值参数（?name=value）
+     *   - 传入空字符串 ""：设置为空值参数（?name=）
+     *   - 传入 null：设置为无值参数（?name），对应 .NET 中参数存在但值为 null 的场景
      * @returns 已经设置了指定参数名和参数值的 uri 字符串。
      * @description 如果参数存在则更改它的值，否则添加这个参数。
      */
@@ -999,6 +1015,9 @@ class UriBuilder {
      * 为指定的 URI 设置参数。
      * @param name 参数名。
      * @param value 新的参数值。
+     *   - 传入非空字符串：设置为有值参数（?name=value）
+     *   - 传入空字符串 ""：设置为空值参数（?name=）
+     *   - 传入 null：设置为无值参数（?name），对应 .NET 中参数存在但值为 null 的场景
      */
     public setUriParameter(name: string, value: string | null): void {
         if (this.query != null) {
